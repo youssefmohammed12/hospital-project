@@ -131,6 +131,22 @@ html[data-theme="light"] body.patient-workspace {
   height: 19px;
 }
 
+/* The theme toggle is the public header's button, not a workspace
+   icon button: same 38px box, 8px radius, border and 18px glyph as
+   .theme-toggle in components.css, at every width (the mobile
+   icon-button shrink rules must not resize it). */
+.patient-icon-button.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-color: var(--public-border-dark);
+  border-radius: 8px;
+}
+
+.patient-icon-button.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
 .patient-profile-menu {
   position: relative;
 }
@@ -706,6 +722,20 @@ body.patient-workspace .skeleton {
   transform: translateY(0);
   opacity: 1;
   visibility: visible;
+}
+
+/* Same phone fix as the public header: the pop-up hangs from the
+   bell (right: 0), and at phone widths its 320px width ran off the
+   left edge of the screen. Pin it to the viewport just under the
+   topbar instead, full width minus a margin on each side. */
+@media (max-width: 720px) {
+  .patient-notification-dropdown {
+    position: fixed;
+    top: calc(var(--patient-header-height) + 8px);
+    right: 14px;
+    left: 14px;
+    width: auto;
+  }
 }
 
 .patient-dropdown-heading {

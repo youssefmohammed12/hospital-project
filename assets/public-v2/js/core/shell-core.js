@@ -520,6 +520,19 @@
         // Sidebar width changed the layout the route indicator measures
         // against; let its resize listener re-measure.
         window.dispatchEvent(new Event("resize"));
+        // The width animates for ~220ms, and a measurement taken
+        // mid-animation can be off: while the rail is still narrow
+        // the labels are back but can wrap to two lines, which
+        // inflates the rows above the active tab and strands the
+        // bar below it. The transitionend re-measure below settles
+        // it; this timer covers the cases where no transition runs.
+        window.setTimeout(() => window.dispatchEvent(new Event("resize")), 320);
+      });
+      // Re-measure once the sidebar's width transition has settled
+      // (see the click handler above). Fires on every collapse and
+      // expand; other transitioning properties are ignored.
+      parts.sidebar?.addEventListener("transitionend", (event) => {
+        if (event.propertyName === "width") window.dispatchEvent(new Event("resize"));
       });
       sync();
       return btn;

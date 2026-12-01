@@ -806,10 +806,34 @@ button:disabled,
      group's desktop margin so the cluster fits with room to spare. */
   .nav-container {
     gap: 8px;
+    /* The nav row leaves the flow at this width (absolute panel
+       below), so space-between would scatter the controls that
+       remain - logo, bell, theme toggle, account chip, menu
+       button - across the whole bar. Pin the logo to the left
+       instead and let the controls cluster at the right edge in
+       their natural order. */
+    justify-content: flex-start;
+  }
+
+  .navbar .logo {
+    margin-right: auto;
   }
 
   .nav-quick-icons {
     margin-left: 0;
+  }
+
+  /* The notifications pop-up hangs from the bell (right: 0), and at
+     phone widths the bell sits too far from the right edge to carry
+     its 320px width - the pop-up ran off the left edge of the screen
+     and only part of it showed. On phones, pin it to the viewport
+     just under the header, full width minus a margin on each side. */
+  .nav-quick-dropdown {
+    position: fixed;
+    top: calc(var(--public-nav-height) + 8px);
+    right: 14px;
+    left: 14px;
+    width: auto;
   }
 
   .nav-row {
@@ -844,7 +868,11 @@ button:disabled,
     padding: 12px 14px;
   }
 
-  .nav-actions {
+  /* Scoped to the menu panel's own actions row: the auth pages
+     use .nav-actions for their header's right-side group (theme
+     toggle + Back to Home), where a 100% width in the flex header
+     shoves the toggle into the middle of the bar. */
+  .nav-row .nav-actions {
     width: 100%;
     align-items: center;
     justify-content: flex-start;
